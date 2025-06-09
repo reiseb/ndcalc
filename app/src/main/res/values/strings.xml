@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">ND Calc</string>
+    <string name="shutter_speed_title">Shutter Speed</string>
+    <string name="nd_title">ND Filter</string>
+    <string name="cpl_title">CPL Filter</string>
 </resources>
