@@ -36,7 +36,7 @@
             app:titleTextColor="#FFFFFF" />
 
         <TextView
-            android:id="@+id/textView3"
+            android:id="@+id/shutterSpeedTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="16dp"
@@ -44,16 +44,17 @@
             android:text="@string/shutter_speed_title" />
 
         <EditText
-            android:id="@+id/editTextNumber"
+            android:id="@+id/shutterSpeedInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="16dp"
             android:layout_marginRight="16dp"
             android:ems="10"
+            android:hint="Enter Shutter Speed"
             android:inputType="number" />
 
         <TextView
-            android:id="@+id/textView2"
+            android:id="@+id/ndTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="16dp"
@@ -61,17 +62,23 @@
             android:textAlignment="viewStart" />
 
         <SeekBar
-            android:id="@+id/seekBar5"
+            android:id="@+id/ndFilterSeekBar"
             style="@style/Widget.AppCompat.SeekBar.Discrete"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="16dp"
-            android:max="10"
-            android:progress="3" />
+            android:max="5"
+            android:progress="1" />
+
+        <TextView
+            android:id="@+id/ndFilterLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="TextView" />
 
         <Switch
-            android:id="@+id/switch1"
+            android:id="@+id/cplSwitch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="32dp"
@@ -87,7 +94,7 @@
             android:background="?android:attr/listDivider" />
 
         <TextView
-            android:id="@+id/textView"
+            android:id="@+id/resultView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
