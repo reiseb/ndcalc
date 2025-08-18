@@ -35,14 +35,14 @@
         android:id="@+id/shutterSpeedInput"
         android:layout_width="0dp"
         android:layout_height="48dp"
-        android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:hint="Enter Shutter Speed"
+        android:hint="Shutter Speed"
         android:inputType="number"
-        app:layout_constraintStart_toEndOf="@+id/shutterSpeedTitle"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/shutterSpeedTitle"
-        app:layout_constraintBottom_toBottomOf="@+id/shutterSpeedTitle" />
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="@+id/shutterSpeedTitle"
+        app:layout_constraintEnd_toStartOf="@+id/shutterSpeedReciprocalSwitch"
+        app:layout_constraintStart_toEndOf="@+id/shutterSpeedReciprocalPrefix"
+        app:layout_constraintTop_toTopOf="@+id/shutterSpeedTitle" />
 
     <TextView
         android:id="@+id/ndTitle1"
@@ -189,5 +189,27 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/divider" />
+
+    <Switch
+        android:id="@+id/shutterSpeedReciprocalSwitch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:checked="true"
+        android:text="Reciprocal"
+        app:layout_constraintBottom_toBottomOf="@+id/shutterSpeedInput"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/shutterSpeedInput" />
+
+    <TextView
+        android:id="@+id/shutterSpeedReciprocalPrefix"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:text="1 / "
+        app:layout_constraintBottom_toBottomOf="@+id/shutterSpeedTitle"
+        app:layout_constraintStart_toEndOf="@+id/shutterSpeedTitle"
+        app:layout_constraintTop_toTopOf="@+id/shutterSpeedTitle"
+        tools:visibility="visible" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

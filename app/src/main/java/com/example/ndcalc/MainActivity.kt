@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
+import android.view.View
 import android.widget.CompoundButton
 import android.widget.EditText
 import android.widget.SeekBar
@@ -17,6 +18,8 @@ private const val CPL_ND = 2
 private val ND_FILTERS = arrayOf(1, 8, 64, 512, 1000, 2000)
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var shutterSpeedReciprocalPrefix: TextView
+    private lateinit var shutterSpeedReciprocalSwitch: Switch
     private lateinit var shutterSpeedInput: EditText
     private lateinit var ndFilterSeekBar1: SeekBar
     private lateinit var ndFilterLabel1: TextView
@@ -31,13 +34,20 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        // initialize control elements
+        shutterSpeedReciprocalPrefix = findViewById(R.id.shutterSpeedReciprocalPrefix)
+        shutterSpeedReciprocalSwitch = findViewById(R.id.shutterSpeedReciprocalSwitch)
         shutterSpeedInput = findViewById(R.id.shutterSpeedInput)
+
         ndFilterSeekBar1 = findViewById(R.id.ndFilterSeekBar1)
         ndFilterLabel1 = findViewById(R.id.ndFilterLabel1)
+
         ndFilterSeekBar2 = findViewById(R.id.ndFilterSeekBar2)
         ndFilterLabel2 = findViewById(R.id.ndFilterLabel2)
+
         ndFilterSeekBar3 = findViewById(R.id.ndFilterSeekBar3)
         ndFilterLabel3 = findViewById(R.id.ndFilterLabel3)
+
         cplSwitch = findViewById(R.id.cplSwitch)
         resultsView = findViewById(R.id.resultView)
 
@@ -110,7 +120,19 @@ class MainActivity : AppCompatActivity() {
 
         })
 
-        cplSwitch.setOnCheckedChangeListener(object: CompoundButton.OnCheckedChangeListener{
+        shutterSpeedReciprocalSwitch.setOnCheckedChangeListener(
+            object : CompoundButton.OnCheckedChangeListener {
+                override fun onCheckedChanged(buttonView: CompoundButton?, isChecked: Boolean) {
+                    shutterSpeedReciprocalPrefix.visibility = if (isChecked) {
+                        View.VISIBLE
+                    } else {
+                        View.INVISIBLE
+                    }
+                    calcShutterSpeed()
+                }
+            })
+
+        cplSwitch.setOnCheckedChangeListener(object : CompoundButton.OnCheckedChangeListener {
             override fun onCheckedChanged(buttonView: CompoundButton?, isChecked: Boolean) {
                 calcShutterSpeed()
             }
@@ -132,7 +154,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun calcShutterSpeed() {
         // Early return if input is empty
-        if (shutterSpeedInput.text.isEmpty()){
+        if (shutterSpeedInput.text.isEmpty()) {
             resultsView.text = buildString {
                 append("Please input shutter speed!")
             }
@@ -149,15 +171,17 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Calculate output shutter speed
-        var outputShutterSpeed = (1 / inputShutterSpeed) * nd
+        var outputShutterSpeed = if (shutterSpeedReciprocalSwitch.isChecked) {
+            (1 / inputShutterSpeed) * nd
+        } else {
+            inputShutterSpeed * nd
+        }
 
         // Update UI
-        var outputText: String
-
-        if (outputShutterSpeed < 1) {
-            outputText = "1 / %.0f".format(1 / outputShutterSpeed)
+        var outputText = if (outputShutterSpeed < 1) {
+            "1 / %.0f".format(1 / outputShutterSpeed)
         } else {
-            outputText = "%.1f".format(outputShutterSpeed)
+            "%.1f".format(outputShutterSpeed)
         }
 
         resultsView.text = buildString {
